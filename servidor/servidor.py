@@ -4,7 +4,7 @@
 Sem dependências além da biblioteca padrão. Estado em memória + arquivo
 JSON ao lado, suficiente para o teste com poucas rigs.
 """
-import json, os, time
+import json, os, secrets, string, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
@@ -31,9 +31,20 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(corpo)
 
     def do_POST(self):
-        if urlparse(self.path).path != "/api/resumo":
+        caminho = urlparse(self.path).path
+        corpo = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        if caminho == "/api/conta":
+            kryptex = str(corpo.get("kryptex", "")).strip()
+            if not kryptex:
+                return self.responder({"erro": "informe o usuário da Kryptex"})
+            alfabeto = string.ascii_lowercase + string.digits
+            codigo = "rv-" + "".join(secrets.choice(alfabeto) for _ in range(10))
+            DADOS[codigo] = {"kryptex": kryptex, "historico": []}
+            salvar()
+            return self.responder({"conta": codigo, "kryptex": kryptex})
+        if caminho != "/api/resumo":
             return self.send_error(404)
-        resumo = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        resumo = corpo
         conta = resumo.pop("conta")
         historico = DADOS.setdefault(conta, {"historico": []})["historico"]
         historico.append(resumo)
@@ -47,7 +58,10 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == "/api/status":
             conta = parse_qs(url.query).get("conta", [""])[0]
             registro = DADOS.get(conta)
-            if not registro:
+            if not registro or "ultimo" not in registro:
+                if registro:
+                    return self.responder({"erro": "conta criada, aguardando o agente enviar os primeiros dados"})
+
                 return self.responder({"erro": "sem dados para esta conta"})
             return self.responder({"ultimo": registro["ultimo"],
                                    "idadeSeg": int(time.time()) - registro["ultimo"]["quando"]})

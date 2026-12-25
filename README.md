@@ -123,3 +123,11 @@ Passo a passo para o dono subir no Render:
 4. Anotar o endereço público, no formato `https://rig-view-xxxx.onrender.com`.
 5. Abrir o endereço no navegador: deve aparecer o aplicativo rig-view.
 6. Passar o endereço para configurar o agente nas rigs de teste.
+
+## Criação de conta
+
+O código da conta nasce no aplicativo: a pessoa informa o usuário da
+Kryptex, toca em "Criar minha conta" e o servidor gera um código
+aleatório (`rv-` + 10 caracteres), mostrando na tela a linha pronta
+para colar no Extra config arguments da flight sheet. O código é a
+chave da conta: quem o tem vê a rig; não compartilhar.

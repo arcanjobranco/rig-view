@@ -16,7 +16,12 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px;text-align:left}
 <body>
 <h1>rig-view</h1>
 <div class="card" id="entrar">
-  <p>Código da sua conta</p>
+  <p><strong>Primeira vez?</strong> Informe seu usuário da Kryptex e crie sua conta.</p>
+  <input id="kryptex" placeholder="usuário da Kryptex" autocomplete="off">
+  <button onclick="criarConta()">Criar minha conta</button>
+  <p id="novoCodigo"></p>
+  <hr>
+  <p>Já tem código de conta?</p>
   <input id="conta" placeholder="seu código" autocomplete="off">
   <button onclick="entrar()">Ver minha rig</button>
 </div>
@@ -39,6 +44,18 @@ async function carregar(conta){
    <div class="card"><h2>Placas</h2><table>
      <tr><th>Placa</th><th>Temp</th><th>Watts</th><th>Fan</th></tr>${placas}</table>
      <small>Atualizado há ${d.idadeSeg} s</small></div>`;
+}
+async function criarConta(){
+  const kryptex=$("kryptex").value.trim(); if(!kryptex)return;
+  const r=await fetch("/api/conta",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kryptex})});
+  const d=await r.json();
+  if(d.erro){$("novoCodigo").textContent=d.erro;return;}
+  $("novoCodigo").innerHTML=`Seu código de conta é <strong>${d.conta}</strong>. Guarde bem: é a chave da sua rig.<br>
+   Na flight sheet, no campo Extra config arguments, cole:<br>
+   <code>--conta ${d.conta} --kryptex ${d.kryptex}</code><br>
+   <small>Depois que o agente começar a enviar, toque em "Ver minha rig".</small>`;
+  $("conta").value=d.conta;
+  localStorage.setItem("rigview-conta",d.conta);
 }
 function entrar(){
   const conta=$("conta").value.trim(); if(!conta)return;
