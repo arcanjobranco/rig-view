@@ -41,10 +41,18 @@ que já está em uso, sem tocar no minerador principal.
      ```
      https://rig-view.onrender.com/agente/rigview-agent.tar.gz
      ```
-   - **Hash algorithm**: deixe em branco ou `custom`, conforme o HiveOS
-     pedir; o agente não minera, só lê dados.
+   - **Hash algorithm**: deixe o valor que o HiveOS já trouxer
+     selecionado; o agente não minera, só lê dados.
    - **Wallet and worker template**: `%WAL%.%WORKER_NAME%`
-   - **Pool URL**: deixe em branco; o agente não conecta em pool.
+   - **Pool URL**: copie e cole exatamente este endereço:
+
+     ```
+     stratum+tcp://localhost:0
+     ```
+
+     O agente não conecta em pool nenhuma; esse endereço é só para o
+     HiveOS aceitar salvar, porque o campo é obrigatório. Com o campo
+     em branco, o HiveOS recusa com o erro "The given data was invalid".
    - **Extra config arguments**: `--conta "SEU_CODIGO" --kryptex "SEU_USUARIO_KRYPTEX"`
      Os únicos trechos que você muda são os que estão **entre aspas**:
      troque `"SEU_CODIGO"` pelo código da sua conta no rig-view e

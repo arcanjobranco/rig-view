@@ -14,7 +14,7 @@
 
     <text x="30" y="311" fill="#c9d1d9">Hash algorithm</text>
     <rect x="30" y="324" width="390" height="42" rx="8" fill="#0d1117" stroke="#3a4150"/>
-    <text x="45" y="352" fill="#ffffff">custom</text>
+    <text x="45" y="352" fill="#ffffff">randomx (deixe o padrão)</text>
 
     <text x="450" y="311" fill="#c9d1d9">Wallet and worker template</text>
     <rect x="450" y="324" width="380" height="42" rx="8" fill="#0d1117" stroke="#3a4150"/>
@@ -22,7 +22,7 @@
 
     <text x="30" y="404" fill="#c9d1d9">Pool URL</text>
     <rect x="30" y="417" width="800" height="42" rx="8" fill="#0d1117" stroke="#3a4150"/>
-    <text x="45" y="445" fill="#6e7681">(em branco — o agente não conecta em pool)</text>
+    <text x="45" y="445" fill="#6e7681">stratum+tcp://localhost:0</text>
 
     <text x="30" y="497" fill="#c9d1d9">Extra config arguments</text>
     <rect x="30" y="510" width="800" height="42" rx="8" fill="#0d1117" stroke="#3a4150"/>
