@@ -41,10 +41,13 @@ que já está em uso, sem tocar no minerador principal.
      pedir; o agente não minera, só lê dados.
    - **Wallet and worker template**: `%WAL%.%WORKER_NAME%`
    - **Pool URL**: deixe em branco; o agente não conecta em pool.
-   - **Extra config arguments**: `--conta SEU_CODIGO --kryptex SEU_USUARIO_KRYPTEX`
-     trocando `SEU_CODIGO` pelo código da sua conta no rig-view e
-     `SEU_USUARIO_KRYPTEX` pelo nome de conta que você usa na Kryptex
-     (o mesmo que aparece no seu worker, sem senha).
+   - **Extra config arguments**: `--conta "SEU_CODIGO" --kryptex "SEU_USUARIO_KRYPTEX"`
+     Os únicos trechos que você muda são os que estão **entre aspas**:
+     troque `"SEU_CODIGO"` pelo código da sua conta no rig-view e
+     `"SEU_USUARIO_KRYPTEX"` pelo nome de conta que você usa na Kryptex
+     (o mesmo que aparece no seu worker, sem senha). **Ao trocar, retire
+     as aspas**: o resultado fica, por exemplo,
+     `--conta abc123 --kryptex meuusuario`, sem aspas em nada.
    Exemplo de como os campos ficam preenchidos:
 
    ![Exemplo do minerador customizado preenchido](docs/exemplo-minerador-customizado.svg)

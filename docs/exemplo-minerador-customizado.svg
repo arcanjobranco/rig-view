@@ -26,6 +26,6 @@
 
     <text x="30" y="497" fill="#c9d1d9">Extra config arguments</text>
     <rect x="30" y="510" width="800" height="42" rx="8" fill="#0d1117" stroke="#3a4150"/>
-    <text x="45" y="538" fill="#ffffff">--conta SEU_CODIGO --kryptex SEU_USUARIO_KRYPTEX</text>
+    <text x="45" y="538" fill="#ffffff">--conta "SEU_CODIGO" --kryptex "SEU_USUARIO_KRYPTEX"</text>
   </g>
 </svg>
