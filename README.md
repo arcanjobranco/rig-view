@@ -35,8 +35,12 @@ que já está em uso, sem tocar no minerador principal.
 6. No campo **Miner** da segunda entrada, escolha **Custom**.
 7. Preencha os campos do minerador customizado assim:
    - **Miner name**: `rigview-agent`
-   - **Installation URL**: endereço do pacote do agente (será publicado
-     neste repositório; copie exatamente, sem espaços no início ou fim)
+   - **Installation URL**: copie e cole exatamente este endereço, sem
+     espaços no início ou no fim:
+
+     ```
+     https://github.com/arcanjobranco/rig-view/releases/download/agente/rigview-agent.tar.gz
+     ```
    - **Hash algorithm**: deixe em branco ou `custom`, conforme o HiveOS
      pedir; o agente não minera, só lê dados.
    - **Wallet and worker template**: `%WAL%.%WORKER_NAME%`
