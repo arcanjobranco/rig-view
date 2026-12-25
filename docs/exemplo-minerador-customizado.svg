@@ -10,7 +10,7 @@
 
     <text x="30" y="218" fill="#c9d1d9">Installation URL</text>
     <rect x="30" y="231" width="800" height="42" rx="8" fill="#0d1117" stroke="#3a4150"/>
-    <text x="45" y="259" fill="#ffffff">https://github.com/arcanjobranco/rig-view/releases/download/agente/rigview-agent.tar.gz</text>
+    <text x="45" y="259" fill="#ffffff">https://rig-view.onrender.com/agente/rigview-agent.tar.gz</text>
 
     <text x="30" y="311" fill="#c9d1d9">Hash algorithm</text>
     <rect x="30" y="324" width="390" height="42" rx="8" fill="#0d1117" stroke="#3a4150"/>

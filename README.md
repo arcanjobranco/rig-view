@@ -39,7 +39,7 @@ que já está em uso, sem tocar no minerador principal.
      espaços no início ou no fim:
 
      ```
-     https://github.com/arcanjobranco/rig-view/releases/download/agente/rigview-agent.tar.gz
+     https://rig-view.onrender.com/agente/rigview-agent.tar.gz
      ```
    - **Hash algorithm**: deixe em branco ou `custom`, conforme o HiveOS
      pedir; o agente não minera, só lê dados.
