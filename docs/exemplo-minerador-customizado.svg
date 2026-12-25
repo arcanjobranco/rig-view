@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="560" font-family="Arial, sans-serif">
+  <rect width="860" height="560" fill="#1a1d23"/>
+  <text x="30" y="45" fill="#ffffff" font-size="24" font-weight="bold">Minerador 2 — Custom (exemplo preenchido)</text>
+  <text x="30" y="75" fill="#9aa4b2" font-size="15">O minerador principal fica como está. Estes campos são só da segunda entrada.</text>
+
+  <g font-size="16">
+    <text x="30" y="125" fill="#c9d1d9">Miner name</text>
+    <rect x="30" y="138" width="800" height="42" rx="8" fill="#0d1117" stroke="#3a4150"/>
+    <text x="45" y="166" fill="#ffffff">rigview-agent</text>
+
+    <text x="30" y="218" fill="#c9d1d9">Installation URL</text>
+    <rect x="30" y="231" width="800" height="42" rx="8" fill="#0d1117" stroke="#3a4150"/>
+    <text x="45" y="259" fill="#ffffff">https://github.com/arcanjobranco/rig-view/releases/download/agente/rigview-agent.tar.gz</text>
+
+    <text x="30" y="311" fill="#c9d1d9">Hash algorithm</text>
+    <rect x="30" y="324" width="390" height="42" rx="8" fill="#0d1117" stroke="#3a4150"/>
+    <text x="45" y="352" fill="#ffffff">custom</text>
+
+    <text x="450" y="311" fill="#c9d1d9">Wallet and worker template</text>
+    <rect x="450" y="324" width="380" height="42" rx="8" fill="#0d1117" stroke="#3a4150"/>
+    <text x="465" y="352" fill="#ffffff">%WAL%.%WORKER_NAME%</text>
+
+    <text x="30" y="404" fill="#c9d1d9">Pool URL</text>
+    <rect x="30" y="417" width="800" height="42" rx="8" fill="#0d1117" stroke="#3a4150"/>
+    <text x="45" y="445" fill="#6e7681">(em branco — o agente não conecta em pool)</text>
+
+    <text x="30" y="497" fill="#c9d1d9">Extra config arguments</text>
+    <rect x="30" y="510" width="800" height="42" rx="8" fill="#0d1117" stroke="#3a4150"/>
+    <text x="45" y="538" fill="#ffffff">--conta SEU_CODIGO --kryptex SEU_USUARIO_KRYPTEX</text>
+  </g>
+</svg>

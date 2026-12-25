@@ -45,6 +45,10 @@ que já está em uso, sem tocar no minerador principal.
      trocando `SEU_CODIGO` pelo código da sua conta no rig-view e
      `SEU_USUARIO_KRYPTEX` pelo nome de conta que você usa na Kryptex
      (o mesmo que aparece no seu worker, sem senha).
+   Exemplo de como os campos ficam preenchidos:
+
+   ![Exemplo do minerador customizado preenchido](docs/exemplo-minerador-customizado.svg)
+
 8. Clique em **Apply** ou **Save** para salvar a flight sheet.
 9. Volte para a lista de workers, selecione a sua rig e aplique a flight
    sheet editada (botão de foguete / **Run** na flight sheet).
