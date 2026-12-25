@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rig-view</title>
+<style>
+body{background:#0b1120;color:#e8eefc;font-family:system-ui,sans-serif;margin:0;padding:16px}
+.card{background:#131b2b;border:1px solid #233047;border-radius:14px;padding:16px;margin:12px 0}
+input,button{font-size:16px;padding:10px;border-radius:10px;border:1px solid #233047;background:#101a2e;color:#e8eefc}
+button{background:#1d4ed8;border:0}
+small{color:#93a4c3}
+table{width:100%;border-collapse:collapse}td,th{padding:6px;text-align:left}
+</style>
+</head>
+<body>
+<h1>rig-view</h1>
+<div class="card" id="entrar">
+  <p>Código da sua conta</p>
+  <input id="conta" placeholder="seu código" autocomplete="off">
+  <button onclick="entrar()">Ver minha rig</button>
+</div>
+<div id="painel"></div>
+<script>
+const $=id=>document.getElementById(id);
+const num=(v,c=1)=>Number(v).toLocaleString("pt-BR",{minimumFractionDigits:c,maximumFractionDigits:c});
+async function carregar(conta){
+  const r=await fetch("/api/status?conta="+encodeURIComponent(conta));
+  const d=await r.json();
+  if(d.erro){$("painel").innerHTML=`<div class="card">${d.erro}. Confira o código e se o agente está rodando na rig.</div>`;return;}
+  const u=d.ultimo, k=u.kryptex;
+  const placas=u.placas.map(p=>`<tr><td>${p.nome}</td><td>${num(p.temp,0)} °C</td><td>${num(p.watts,0)} W</td><td>${num(p.fan,0)}%</td></tr>`).join("");
+  $("painel").innerHTML=`
+   <div class="card"><h2>GPUs (PRL)</h2>
+     <p><strong>${num(k.prl.hashrate30m)} ${k.prl.unidade}</strong> em 30 min · ${num(k.prl.hashrate24h)} em 24 h</p>
+     <small>Shares ${k.prl.shares.join("/")} · ${k.prl.online?"online":"offline"}</small></div>
+   <div class="card"><h2>CPU (XMR)</h2>
+     <p><strong>${num(k.xmr.hashrate30m,2)} ${k.xmr.unidade}</strong> em 30 min · ${num(k.xmr.hashrate24h,2)} em 24 h</p></div>
+   <div class="card"><h2>Placas</h2><table>
+     <tr><th>Placa</th><th>Temp</th><th>Watts</th><th>Fan</th></tr>${placas}</table>
+     <small>Atualizado há ${d.idadeSeg} s</small></div>`;
+}
+function entrar(){
+  const conta=$("conta").value.trim(); if(!conta)return;
+  localStorage.setItem("rigview-conta",conta);
+  carregar(conta); setInterval(()=>carregar(conta),60000);
+}
+const salva=localStorage.getItem("rigview-conta");
+if(salva){$("conta").value=salva;entrar();}
+</script>
+</body>
+</html>
