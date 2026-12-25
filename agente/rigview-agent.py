@@ -7,7 +7,7 @@ overclock, não reinicia minerador, não conecta em pool, não pede senha.
 """
 import argparse, json, subprocess, time, urllib.request
 
-SERVIDOR_PADRAO = "https://rig-view.exemplo.invalid"  # definido no teste
+SERVIDOR_PADRAO = "https://rig-view.onrender.com"  # definido no teste
 MOEDAS = {"prl": "TH/s", "xmr": "kH/s"}
 
 
