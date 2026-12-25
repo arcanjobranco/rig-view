@@ -70,3 +70,30 @@ Observações:
 
 Protótipo em construção (25/12/2026): agente, servidor e aplicativo
 mínimos para teste com duas rigs antes de qualquer abertura pública.
+
+## Servidor de teste: Oracle Cloud Always Free
+
+Decisão do dono (25/12/2026): testar já na Oracle Cloud, gratuita para
+sempre, em vez de serviço que dorme. A VM Always Free (Arm, 2 OCPU,
+12 GB) sobra para este servidor.
+
+Passo a passo para o dono criar a VM:
+1. Criar conta em cloud.oracle.com (pede cartão para validação; os
+   recursos Always Free não são cobrados).
+2. No console: Compute > Instances > Create instance.
+3. Nome: `rig-view`. Imagem: Ubuntu 24.04. Shape: Ampere A1 (Always
+   Free eligible), 2 OCPU e 12 GB.
+4. Gerar e baixar a chave SSH quando o console oferecer; guardar o
+   arquivo, ele é a única forma de entrar na VM.
+5. Criar a instância e anotar o IP público.
+6. Em Networking > Virtual Cloud Network > Security Lists, liberar
+   entrada TCP na porta 8090 (origem 0.0.0.0/0) para o teste.
+7. Entrar por SSH com a chave e rodar o instalador:
+   `curl -fsSL https://raw.githubusercontent.com/arcanjobranco/rig-view/main/servidor/instalar-oracle.sh | bash`
+   (repositório privado exige acesso; alternativa: copiar o script).
+8. Conferir no navegador: `http://IP_DA_VM:8090/` deve abrir o aplicativo.
+
+Observações: a Oracle pode retomar VM Always Free ociosa por 7 dias;
+com agentes enviando a cada minuto, a VM não fica ociosa. HTTPS com
+domínio próprio entra antes de abrir para outras pessoas; no teste
+fechado, IP e porta bastam.
