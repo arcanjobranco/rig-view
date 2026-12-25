@@ -97,3 +97,22 @@ Observações: a Oracle pode retomar VM Always Free ociosa por 7 dias;
 com agentes enviando a cada minuto, a VM não fica ociosa. HTTPS com
 domínio próprio entra antes de abrir para outras pessoas; no teste
 fechado, IP e porta bastam.
+
+## Servidor de teste: Render (decisão final, 25/12/2026)
+
+A Oracle Cloud no Brasil passou a exigir CNPJ no cadastro gratuito.
+Decisão do dono: testar no Render, gratuito, sem cartão e sem CNPJ.
+O serviço dorme após 15 min sem tráfego; com agentes enviando a cada
+minuto, ele permanece acordado. O histórico em arquivo se perde se o
+serviço dormir ou reiniciar — aceitável no teste, a corrigir com banco
+de dados antes de abrir para outras pessoas.
+
+Passo a passo para o dono subir no Render:
+1. Criar conta gratuita em render.com (pode entrar com o GitHub).
+2. No painel: New > Blueprint, conectar o repositório `rig-view`.
+   O arquivo `render.yaml` na raiz já descreve o serviço.
+3. Confirmar a criação do serviço `rig-view` no plano Free e aguardar
+   o primeiro deploy terminar (alguns minutos).
+4. Anotar o endereço público, no formato `https://rig-view-xxxx.onrender.com`.
+5. Abrir o endereço no navegador: deve aparecer o aplicativo rig-view.
+6. Passar o endereço para configurar o agente nas rigs de teste.

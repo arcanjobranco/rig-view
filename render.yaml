@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: rig-view
+    runtime: python
+    plan: free
+    buildCommand: "true"
+    startCommand: "python3 servidor/servidor.py"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
