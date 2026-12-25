@@ -65,7 +65,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.responder({"erro": "sem dados para esta conta"})
             return self.responder({"ultimo": registro["ultimo"],
                                    "idadeSeg": int(time.time()) - registro["ultimo"]["quando"]})
-        if url.path == "/agente/rigview-agent.tar.gz":
+        if url.path == "/agente/rigview.tar.gz":
             return self.responder(pacote_agente(), "application/gzip")
         if url.path in ("/", "/index.html"):
             return self.responder(open(APP, "rb").read(), "text/html; charset=utf-8")
@@ -80,11 +80,11 @@ def pacote_agente():
     agente = open(os.path.join(os.path.dirname(__file__), "..", "agente",
                                "rigview-agent.py"), "rb").read()
     arquivos = {
-        "rigview-agent/rigview-agent.py": agente,
-        "rigview-agent/h-manifest.conf": b"CUSTOM_NAME=rigview-agent\nCUSTOM_VERSION=0.1.0\n",
-        "rigview-agent/h-config.sh": b'#!/bin/bash\necho "$CUSTOM_USER_CONFIG" > /tmp/rigview-agent.args\n',
-        "rigview-agent/h-run.sh": b'#!/bin/bash\ncd "$(dirname "$0")"\nARGS=$(cat /tmp/rigview-agent.args 2>/dev/null)\nexec python3 rigview-agent.py $ARGS\n',
-        "rigview-agent/h-stats.sh": b"#!/bin/bash\nkhs=0\nstats='{\"hs\":[0],\"hs_units\":\"hs\",\"temp\":[],\"fan\":[],\"uptime\":0,\"ver\":\"0.1.0\",\"ar\":[0,0]}'\n",
+        "rigview/rigview-agent.py": agente,
+        "rigview/h-manifest.conf": b"CUSTOM_NAME=rigview\nCUSTOM_VERSION=0.1.0\n",
+        "rigview/h-config.sh": b'#!/bin/bash\necho "$CUSTOM_USER_CONFIG" > /tmp/rigview.args\n',
+        "rigview/h-run.sh": b'#!/bin/bash\ncd "$(dirname "$0")"\nARGS=$(cat /tmp/rigview.args 2>/dev/null)\nexec python3 rigview-agent.py $ARGS\n',
+        "rigview/h-stats.sh": b"#!/bin/bash\nkhs=0\nstats='{\"hs\":[0],\"hs_units\":\"hs\",\"temp\":[],\"fan\":[],\"uptime\":0,\"ver\":\"0.1.0\",\"ar\":[0,0]}'\n",
     }
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w:gz") as tar:

@@ -34,12 +34,12 @@ que já está em uso, sem tocar no minerador principal.
    minerador aparece abaixo da primeira.
 6. No campo **Miner** da segunda entrada, escolha **Custom**.
 7. Preencha os campos do minerador customizado assim:
-   - **Miner name**: `rigview-agent`
+   - **Miner name**: `rigview`
    - **Installation URL**: copie e cole exatamente este endereço, sem
      espaços no início ou no fim:
 
      ```
-     https://rig-view.onrender.com/agente/rigview-agent.tar.gz
+     https://rig-view.onrender.com/agente/rigview.tar.gz
      ```
    - **Hash algorithm**: deixe o valor que o HiveOS já trouxer
      selecionado; o agente não minera, só lê dados.
@@ -75,7 +75,7 @@ que já está em uso, sem tocar no minerador principal.
     ganho estimado. Se aparecer "sem dados", aguarde mais 1 minuto e
     atualize a página.
 12. Para remover: edite a flight sheet, exclua a segunda entrada
-    (`rigview-agent`), salve e reaplique. O minerador principal não é
+    (`rigview`), salve e reaplique. O minerador principal não é
     afetado.
 
 Observações:
